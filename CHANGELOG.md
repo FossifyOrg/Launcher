@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed widgets losing configuration after changing grid size ([#197])
 - Fixed duplicated widget rendering on the home screen ([#320])
 - Fixed widgets disappearing or staying stuck in the loading state ([#146])
+- Fixed unreadable dark-on-dark text in the icon/folder rename dialog when using light mode ([#198])
 
 ## [1.10.0] - 2026-02-14
 ### Added
@@ -137,6 +138,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#170]: https://github.com/FossifyOrg/Launcher/issues/170
 [#182]: https://github.com/FossifyOrg/Launcher/issues/182
 [#197]: https://github.com/FossifyOrg/Launcher/issues/197
+[#198]: https://github.com/FossifyOrg/Launcher/issues/198
 [#230]: https://github.com/FossifyOrg/Launcher/issues/230
 [#234]: https://github.com/FossifyOrg/Launcher/issues/234
 [#277]: https://github.com/FossifyOrg/Launcher/issues/277
