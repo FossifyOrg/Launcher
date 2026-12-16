@@ -379,6 +379,21 @@ class MainActivity : SimpleActivity(), FlingListener {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // the activity is not recreated on rotation (configChanges), so the hidden position
+        // of the fragments has to follow the new screen height
+        val newScreenHeight = realScreenSize.y
+        if (newScreenHeight != mScreenHeight) {
+            val oldScreenHeight = mScreenHeight.toFloat()
+            mScreenHeight = newScreenHeight
+            arrayOf(binding.allAppsFragment.root, binding.widgetsFragment.root).forEach {
+                if (it.y == oldScreenHeight) {
+                    it.y = mScreenHeight.toFloat()
+                }
+            }
+            mAllAppsFragmentY = binding.allAppsFragment.root.y.toInt()
+            mWidgetsFragmentY = binding.widgetsFragment.root.y.toInt()
+        }
+
         binding.allAppsFragment.root.onConfigurationChanged()
         binding.widgetsFragment.root.onConfigurationChanged()
     }
