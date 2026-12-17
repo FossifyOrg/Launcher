@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New About page, and removed the Fossify Thank You promotion from the settings
 - The app list is now updated when apps are installed, updated or uninstalled, instead of being rebuilt every time you return to the home screen ([#229], [#449])
 - App icons are loaded at the size they are shown and kept in a memory cache with a fixed limit, instead of keeping a full-size copy of every icon ([#229], [#449])
+- Folder icons and labels on the home screen are reused between frames instead of being built again for every frame ([#66])
 - Home screen icons are only deleted when an app is uninstalled. Apps that are disabled or on an unmounted SD card keep their place and are shown greyed out until they are available again ([#69])
 
 ### Fixed
@@ -144,6 +145,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#56]: https://github.com/FossifyOrg/Launcher/issues/56
 [#63]: https://github.com/FossifyOrg/Launcher/issues/63
 [#65]: https://github.com/FossifyOrg/Launcher/issues/65
+[#66]: https://github.com/FossifyOrg/Launcher/issues/66
 [#69]: https://github.com/FossifyOrg/Launcher/issues/69
 [#74]: https://github.com/FossifyOrg/Launcher/issues/74
 [#100]: https://github.com/FossifyOrg/Launcher/issues/100
