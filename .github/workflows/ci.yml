@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+
+      # The same JDK as gradle/gradle-daemon-jvm.properties; the app itself targets Java 17
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          java-version: 25
+          distribution: temurin
+
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Build debug APK
+        run: ./gradlew assembleFossDebug
+
+      - name: Unit tests
+        run: ./gradlew testFossDebugUnitTest
+
+      - name: Android lint
+        run: ./gradlew lintFossDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rpix-launcher-debug-${{ github.sha }}
+          path: app/build/outputs/apk/foss/debug/*.apk
+          retention-days: 14
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-${{ github.sha }}
+          path: |
+            app/build/reports/lint-results-fossDebug.*
+            app/build/reports/tests/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  metadata:
+    name: Store metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Length limits of F-Droid and Google Play
+      - name: Check text lengths
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sys
+          limits = {"title.txt": 50, "short_description.txt": 80, "full_description.txt": 4000}
+          errors = []
+          for path in sorted(pathlib.Path("fastlane/metadata/android").glob("*/*.txt")):
+              limit = limits.get(path.name)
+              if limit is None:
+                  continue
+              length = len(path.read_text(encoding="utf-8").strip())
+              if length > limit:
+                  errors.append(f"{path}: {length} characters, the limit is {limit}")
+          print("\n".join(errors) or "All metadata within limits")
+          sys.exit(1 if errors else 0)
+          EOF

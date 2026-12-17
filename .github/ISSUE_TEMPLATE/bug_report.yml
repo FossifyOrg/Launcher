@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         ## Hi there 👋
-        Thanks for helping us improve Fossify Launcher by reporting a bug!
+        Thanks for helping us improve Rpix Launcher by reporting a bug!
         Please fill in as much information as possible about your bug to avoid unnecessary and time-consuming back-and-forth communication.
 
   - type: checkboxes
@@ -14,11 +14,9 @@ body:
     attributes:
       label: "Checklist"
       options:
-        - label: "I can reproduce the bug with the latest version given [here](https://github.com/FossifyOrg/Launcher/releases/latest)."
+        - label: "I can reproduce the bug with the latest version given [here](https://github.com/lianergoist/Launcher/releases/latest)."
           required: true
-        - label: "I made sure that there are **no existing issues** - [open](https://github.com/FossifyOrg/Launcher/issues) or [closed](https://github.com/FossifyOrg/Launcher/issues?q=is%3Aissue+is%3Aclosed) - to which I could contribute my information."
-          required: true
-        - label: "I made sure that there are **no existing discussions** - [open](https://github.com/orgs/FossifyOrg/discussions?discussions_q=is:open+label:launcher) or [closed](https://github.com/orgs/FossifyOrg/discussions?discussions_q=is:closed+label:launcher) - to which I could contribute my information."
+        - label: "I made sure that there are **no existing issues** - [open](https://github.com/lianergoist/Launcher/issues) or [closed](https://github.com/lianergoist/Launcher/issues?q=is%3Aissue+is%3Aclosed) - to which I could contribute my information."
           required: true
         - label: "I have read the FAQs inside the app (Menu -> About -> FAQs) and my problem isn't listed."
           required: true
@@ -26,7 +24,7 @@ body:
           required: true
         - label: "This issue contains only one bug."
           required: true
-        - label: "I have read and understood the [contribution guidelines](https://github.com/FossifyOrg/Launcher/blob/main/CONTRIBUTING.md)."
+        - label: "I have read and understood the [contribution guidelines](https://github.com/lianergoist/Launcher/blob/main/CONTRIBUTING.md)."
           required: true
 
   - type: input
@@ -63,11 +61,9 @@ body:
     attributes:
       label: How did you install the app?
       options:
-        - F-Droid / IzzyOnDroid
-        - Google Play Store
         - GitHub releases
         - Built from source
-        - Third-party website
+        - Other
 
   - type: textarea
     id: steps-to-reproduce
