@@ -80,7 +80,7 @@
         errorLine1="class SplashActivity : BaseSplashActivity() {"
         errorLine2="      ~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/activities/SplashActivity.kt"
+            file="src/main/kotlin/dk/rpix/launcher/activities/SplashActivity.kt"
             line="6"
             column="7"/>
     </issue>
@@ -1004,7 +1004,7 @@
         errorLine1="            notifyDataSetChanged()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/adapters/WidgetsAdapter.kt"
+            file="src/main/kotlin/dk/rpix/launcher/adapters/WidgetsAdapter.kt"
             line="120"
             column="13"/>
     </issue>
@@ -1015,7 +1015,7 @@
         errorLine1="            notifyDataSetChanged()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/adapters/WidgetsAdapter.kt"
+            file="src/main/kotlin/dk/rpix/launcher/adapters/WidgetsAdapter.kt"
             line="127"
             column="13"/>
     </issue>
@@ -1132,7 +1132,7 @@
         errorLine1="        set(wasHomeScreenInit) = prefs.edit().putBoolean(WAS_HOME_SCREEN_INIT, wasHomeScreenInit).apply()"
         errorLine2="                                 ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="14"
             column="34"/>
     </issue>
@@ -1143,7 +1143,7 @@
         errorLine1="        set(homeColumnCount) = prefs.edit().putInt(HOME_COLUMN_COUNT, homeColumnCount).apply()"
         errorLine2="                               ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="18"
             column="32"/>
     </issue>
@@ -1154,7 +1154,7 @@
         errorLine1="        set(homeRowCount) = prefs.edit().putInt(HOME_ROW_COUNT, homeRowCount).apply()"
         errorLine2="                            ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="22"
             column="29"/>
     </issue>
@@ -1165,7 +1165,7 @@
         errorLine1="        set(drawerColumnCount) = prefs.edit().putInt(DRAWER_COLUMN_COUNT, drawerColumnCount).apply()"
         errorLine2="                                 ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="26"
             column="34"/>
     </issue>
@@ -1176,7 +1176,7 @@
         errorLine1="        set(showSearchBar) = prefs.edit().putBoolean(SHOW_SEARCH_BAR, showSearchBar).apply()"
         errorLine2="                             ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="30"
             column="30"/>
     </issue>
@@ -1187,7 +1187,7 @@
         errorLine1="        set(closeAppDrawer) = prefs.edit().putBoolean(CLOSE_APP_DRAWER, closeAppDrawer).apply()"
         errorLine2="                              ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="34"
             column="31"/>
     </issue>
@@ -1198,7 +1198,7 @@
         errorLine1="        set(autoShowKeyboardInAppDrawer) = prefs.edit()"
         errorLine2="                                           ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="38"
             column="44"/>
     </issue>
@@ -1209,7 +1209,7 @@
         errorLine1="        set(showDrawerAppLabels) = prefs.edit().putBoolean(SHOW_DRAWER_APP_LABELS, showDrawerAppLabels).apply()"
         errorLine2="                                   ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="43"
             column="36"/>
     </issue>
@@ -1220,7 +1220,7 @@
         errorLine1="        set(showHomeAppLabels) = prefs.edit().putBoolean(SHOW_HOME_APP_LABELS, showHomeAppLabels).apply()"
         errorLine2="                                 ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/helpers/Config.kt"
+            file="src/main/kotlin/dk/rpix/launcher/helpers/Config.kt"
             line="47"
             column="34"/>
     </issue>
@@ -1231,7 +1231,7 @@
         errorLine1="        background = ColorDrawable(Color.TRANSPARENT)"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/views/MyAppWidgetResizeFrame.kt"
+            file="src/main/kotlin/dk/rpix/launcher/views/MyAppWidgetResizeFrame.kt"
             line="48"
             column="22"/>
     </issue>
@@ -1242,7 +1242,7 @@
         errorLine1="        background = ColorDrawable(Color.TRANSPARENT)"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/views/MyAppWidgetResizeFrame.kt"
+            file="src/main/kotlin/dk/rpix/launcher/views/MyAppWidgetResizeFrame.kt"
             line="48"
             column="22"/>
     </issue>
@@ -1253,7 +1253,7 @@
         errorLine1="    override fun onTouchEvent(event: MotionEvent?): Boolean {"
         errorLine2="                 ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/views/MyAppWidgetHostView.kt"
+            file="src/main/kotlin/dk/rpix/launcher/views/MyAppWidgetHostView.kt"
             line="23"
             column="18"/>
     </issue>
@@ -1264,7 +1264,7 @@
         errorLine1="    override fun onTouchEvent(event: MotionEvent?): Boolean {"
         errorLine2="                 ~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/views/MyAppWidgetResizeFrame.kt"
+            file="src/main/kotlin/dk/rpix/launcher/views/MyAppWidgetResizeFrame.kt"
             line="105"
             column="18"/>
     </issue>
@@ -1286,7 +1286,7 @@
         errorLine1="        binding.settingsDrawerColumnCount.text = currentColumnCount.toString()"
         errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/activities/SettingsActivity.kt"
+            file="src/main/kotlin/dk/rpix/launcher/activities/SettingsActivity.kt"
             line="158"
             column="50"/>
     </issue>
@@ -1297,7 +1297,7 @@
         errorLine1="        binding.settingsHomeScreenRowCount.text = currentRowCount.toString()"
         errorLine2="                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/activities/SettingsActivity.kt"
+            file="src/main/kotlin/dk/rpix/launcher/activities/SettingsActivity.kt"
             line="202"
             column="51"/>
     </issue>
@@ -1308,7 +1308,7 @@
         errorLine1="        binding.settingsHomeScreenColumnCount.text = currentColumnCount.toString()"
         errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/home/activities/SettingsActivity.kt"
+            file="src/main/kotlin/dk/rpix/launcher/activities/SettingsActivity.kt"
             line="228"
             column="54"/>
     </issue>

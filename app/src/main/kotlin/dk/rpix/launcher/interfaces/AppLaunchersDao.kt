@@ -1,0 +1,22 @@
+package dk.rpix.launcher.interfaces
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import dk.rpix.launcher.models.AppLauncher
+
+@Dao
+interface AppLaunchersDao {
+    @Query("SELECT * FROM apps")
+    fun getAppLaunchers(): List<AppLauncher>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun insertAll(appLaunchers: List<AppLauncher>)
+
+    @Query("DELETE FROM apps WHERE package_name = :packageName")
+    fun deleteApp(packageName: String)
+
+    @Query("DELETE FROM apps WHERE id = :id")
+    fun deleteById(id: Long)
+}
