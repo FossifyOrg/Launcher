@@ -1,18 +1,15 @@
-O Fossify Launcher é o acceso a unha experiencia de Incio rápida, personalizada e privada. Sen publicidade, sen elementos innecesarios - só un lanzador eficiente deseñado para encaixar co teu estilo único e preferencias.<br><br>
+O Rpix Launcher é o acceso a unha experiencia de Incio rápida, personalizada e privada. Sen publicidade, sen elementos innecesarios - só un lanzador eficiente deseñado para encaixar co teu estilo único e preferencias.<br><br>
 <b>🚀 NAVEGACIÓN RÁPIDA COMO UN RAIO:</b><br>
-Usa o teu dispositivo dun xeito rápido e preciso. Fossify Launcher está optimizado para ser fluído e rápido, dándoche acceso ás túas apps favoritas ao instante.<br><br>
+Usa o teu dispositivo dun xeito rápido e preciso. Rpix Launcher está optimizado para ser fluído e rápido, dándoche acceso ás túas apps favoritas ao instante.<br><br>
 <b>🎨 PERSONALIZACIÓN COMPLETA:</b><br>
 Configura a pantalla de inicio ao teu xeito, con decorados dinámicos, cores personalizadas e capas. Personaliza o lanzador para adaptalo ao teu estilo con ferramentas fáciles de usar que crearán o teu propio estilo.<br><br>
 <b>🖼️ COMPATIBLE CON WIDGETS:</b><br>
-Integra os widgets adaptando o seu tamaño facilmente. Precises reloxos, calendarios, ou outros trebellos útiles, Fossify Launcher pon coidado en que se integre correctamente na pantalla de inicio.<br><br>
+Integra os widgets adaptando o seu tamaño facilmente. Precises reloxos, calendarios, ou outros trebellos útiles, Rpix Launcher pon coidado en que se integre correctamente na pantalla de inicio.<br><br>
 <b>📱 SEN ELEMENTOS IRRELEVANTES:</b><br>
 Xestiona as túas apps sen esforzo agochandoas ou desinstalándoas cun par de toques, mantendo a pantalla de inicio ordenada e sen lixo.<br><br>
 <b>🔒 PRIVADO E SEGURO:</b><br>
-A privacidade está no núcleo de Fossify Launcher. Non ten acceso a internet nin require permisos intrusivos, os teus datos son teus. Sen rastrexo nin publicidade - só un lanzador que respecta a túa privacidade.<br><br>
+A privacidade está no núcleo de Rpix Launcher. Non ten acceso a internet nin require permisos intrusivos, os teus datos son teus. Sen rastrexo nin publicidade - só un lanzador que respecta a túa privacidade.<br><br>
 <b>🌐 CERTEZA DE CÓDIGO-ABERTO:</b><br>
-O Fossify Launcher desenvólvese con código aberto, permitindo a revisión do seu código en GitHub, proporcionando confianza e unha comunidade comprometida coa privacidade.<br><br>
-Atopa o equilibrio entre velocidade, personalización e privacidade usando Fossify Launcher.<br><br>
-Coñece mais apps Fossify: https://www.fossify.org<br>
-Código Aberto: https://www.github.com/FossifyOrg<br>
-Únete á comunidade en Reddit: https://www.reddit.com/r/Fossify<br>
-Contacta en Telegram: https://t.me/Fossify<br>
+O Rpix Launcher desenvólvese con código aberto, permitindo a revisión do seu código en GitHub, proporcionando confianza e unha comunidade comprometida coa privacidade.<br><br>
+Atopa o equilibrio entre velocidade, personalización e privacidade usando Rpix Launcher.<br><br>
+Código Aberto: https://github.com/lianergoist/Launcher<br>

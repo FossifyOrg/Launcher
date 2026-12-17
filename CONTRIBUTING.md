@@ -1,8 +1,13 @@
-### Reporting
-Before you report something, read the reporting rules [here](https://github.com/FossifyOrg/General-Discussion#how-do-i-suggest-an-improvement-ask-a-question-or-report-an-issue) please.
+# Contributing to Rpix Launcher
 
-### Contributing as a developer
-Some instructions about code style and everything that has to be done to increase the chance of your code getting accepted can be found at the [General Discussion](https://github.com/FossifyOrg/General-Discussion#contribution-rules-for-developers) section. 
+Bug reports, ideas and pull requests are welcome at
+[github.com/lianergoist/Launcher](https://github.com/lianergoist/Launcher/issues).
 
-### Contributing as a non developer
-In case you just want to for example improve a translation, you can find the way of doing it [here](https://github.com/FossifyOrg/General-Discussion#how-can-i-suggest-an-edit-to-a-file).
+- **Bugs:** describe what you did, what you expected and what happened, and include the device,
+  the Android version and the app version.
+- **Pull requests:** keep each one small and focused on one change, and add an entry to
+  `CHANGELOG.md` under `[Unreleased]`.
+- **Code style:** follow the existing Kotlin style in the project.
+
+By contributing, you agree that your contribution is licensed under the
+[GNU General Public License v3.0](LICENSE).
