@@ -69,6 +69,8 @@ import dk.rpix.launcher.databinding.WidgetsFragmentBinding
 import dk.rpix.launcher.dialogs.RenameItemDialog
 import dk.rpix.launcher.extensions.config
 import dk.rpix.launcher.extensions.getDrawableForPackageName
+import dk.rpix.launcher.extensions.isAppAvailable
+import dk.rpix.launcher.extensions.isAppInstalled
 import dk.rpix.launcher.extensions.getLabel
 import dk.rpix.launcher.extensions.handleGridItemPopupMenu
 import dk.rpix.launcher.extensions.hiddenIconsDB
@@ -628,12 +630,19 @@ class MainActivity : SimpleActivity(), FlingListener, AppChangeMonitor.Listener 
         binding.allAppsFragment.root.gotLaunchers(launchers)
         binding.widgetsFragment.root.getAppWidgets()
 
-        IconCache.launchers.map { it.packageName }.forEach { packageName ->
-            if (!launchers.map { it.packageName }.contains(packageName)) {
-                launchersDB.deleteApp(packageName)
-                homeScreenGridItemsDB.deleteByPackageName(packageName)
-            }
+        val launcherPackages = launchers.map { it.packageName }.toSet()
+        IconCache.launchers.map { it.packageName }.filterNot { it in launcherPackages }.forEach {
+            launchersDB.deleteApp(it)
         }
+
+        // An app can be missing from the list because it is disabled or on an unmounted SD card:
+        // its home screen items are only deleted once it is really uninstalled
+        homeScreenGridItemsDB.getAllItems()
+            .map { it.packageName }
+            .filter { it.isNotEmpty() && it !in launcherPackages }
+            .distinct()
+            .filterNot { isAppInstalled(it) }
+            .forEach { homeScreenGridItemsDB.deleteByPackageName(it) }
 
         IconCache.launchers = launchers
 
@@ -666,6 +675,12 @@ class MainActivity : SimpleActivity(), FlingListener, AppChangeMonitor.Listener 
 
     override fun onPackageRemoved(packageName: String) {
         ensureBackgroundThread {
+            if (isAppInstalled(packageName)) {
+                // e.g. removed for another reason than an uninstall: keep the home screen items
+                onPackagesChanged(setOf(packageName))
+                return@ensureBackgroundThread
+            }
+
             synchronized(appListLock) {
                 launchersDB.deleteApp(packageName)
                 homeScreenGridItemsDB.deleteByPackageName(packageName)
@@ -837,7 +852,13 @@ class MainActivity : SimpleActivity(), FlingListener, AppChangeMonitor.Listener 
 
     private fun performItemClick(clickedGridItem: HomeScreenGridItem) {
         when (clickedGridItem.type) {
-            ITEM_TYPE_ICON -> launchApp(clickedGridItem.packageName, clickedGridItem.activityName)
+            ITEM_TYPE_ICON -> {
+                if (isAppAvailable(clickedGridItem.packageName)) {
+                    launchApp(clickedGridItem.packageName, clickedGridItem.activityName)
+                } else {
+                    toast(R.string.app_not_available)
+                }
+            }
             ITEM_TYPE_FOLDER -> openFolder(clickedGridItem)
             ITEM_TYPE_SHORTCUT -> {
                 val id = clickedGridItem.shortcutId

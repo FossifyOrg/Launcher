@@ -37,4 +37,5 @@
     <string name="about_based_on">Based on Fossify Launcher</string>
     <string name="about_based_on_summary">Rpix Launcher is a fork of Fossify Launcher and is not affiliated with Fossify</string>
     <string name="about_license_gpl_with_bundled">GNU General Public License v3.0, with the libraries it includes</string>
+    <string name="app_not_available">This app isn\'t available right now</string>
 </resources>
