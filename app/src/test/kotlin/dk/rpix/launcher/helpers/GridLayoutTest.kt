@@ -89,6 +89,44 @@ class GridLayoutTest {
     }
 
     @Test
+    fun iconsAreVisibleAndFillMostOfTheCell() = forEveryGrid { screen, layout, problems ->
+        // at least 70 % of the cell, as the margin is at most 15 % on each side, unless the
+        // icon has reached its maximum size
+        val cellSize = minOf(layout.cellWidth, layout.cellHeight)
+        if (layout.iconSize <= 0) {
+            problems += "icon size ${layout.iconSize}"
+        } else if (layout.iconSize < screen.maxIconSize() && layout.iconSize < cellSize * 70 / 100) {
+            problems += "icon size ${layout.iconSize} in a cell of $cellSize"
+        }
+    }
+
+    @Test
+    fun fewColumnsAndManyRowsInLandscapeStillShowIcons() {
+        // 2 columns and 10 rows on a phone in landscape gave a negative icon size
+        val layout = GridLayout.calculate(
+            width = 2255, height = 889, columnCount = 2, rowCount = 10,
+            baseIconMargin = GridLayout.baseIconMargin(26.25f, 2), maxIconSize = 189
+        )
+        assertEquals(88, layout.cellHeight)
+        // the margin is capped at 15 % of the 88 px cell
+        assertEquals(62, layout.iconSize)
+        assertEquals(13, layout.iconMargin)
+    }
+
+    @Test
+    fun theUsualGridsKeepTheirIconSize() {
+        // the cap must not change grids where the base margin already fits, e.g. a phone in
+        // portrait with 4 to 6 columns: the icon is the cell minus twice the base margin
+        val phone = screens.first()
+        for (columns in 4..6) {
+            val layout = phone.layout(columns, 6)
+            val cellSize = minOf(layout.cellWidth, layout.cellHeight)
+            val base = GridLayout.baseIconMargin(10 * phone.density, columns)
+            assertEquals("$columns columns", minOf(cellSize - 2 * base, phone.maxIconSize()), layout.iconSize)
+        }
+    }
+
+    @Test
     fun iconsFitInsideTheirCells() = forEveryGrid { _, layout, problems ->
         layout.cells.forEach { (position, cell) ->
             val (_, row) = position
