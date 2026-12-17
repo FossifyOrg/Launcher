@@ -87,8 +87,12 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
     var cellWidth = 0
     var cellHeight = 0
 
-    private var iconMargin =
+    private var baseIconMargin =
         (context.resources.getDimension(R.dimen.icon_side_margin) * 5 / columnCount).toInt()
+
+    // derived from baseIconMargin in fillCellSizes(), grows when the icon size is capped
+    private var iconMargin = baseIconMargin
+    private val maxIconSize = context.resources.getDimensionPixelSize(R.dimen.max_home_icon_size)
     private var labelSideMargin =
         context.resources.getDimension(org.fossify.commons.R.dimen.small_margin).toInt()
     private var roundedCornerRadius =
@@ -295,7 +299,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
             columnCount = newColumnCount
             cells.clear()
             gridCenters.clear()
-            iconMargin =
+            baseIconMargin =
                 (context.resources.getDimension(R.dimen.icon_side_margin) * 5 / columnCount).toInt()
             isFirstDraw = true
             gridItems.filter { it.type == ITEM_TYPE_WIDGET }.forEach {
@@ -1352,7 +1356,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
             val pageIndicatorsStart =
                 (usableWidth - pageIndicatorsRequiredWidth) / 2 + sideMargins.left
             var currentPageIndicatorLeft = pageIndicatorsStart
-            val pageIndicatorY = pageIndicatorsYPos.toFloat() + sideMargins.top + iconMargin
+            val pageIndicatorY = pageIndicatorsYPos.toFloat() + sideMargins.top + baseIconMargin
             val pageIndicatorStep = pageIndicatorRadius * 2 + pageIndicatorMargin
             emptyPageIndicatorPaint.alpha = pager.getPageChangeIndicatorsAlpha()
             // Draw empty page indicators
@@ -1520,7 +1524,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                         val drawableY =
                             (draggedItemCurrentCoords.second - drawable.minimumHeight / 3f).toInt()
                         val drawableWidth =
-                            draggedItem!!.getWidthInCells() * cellWidth - iconMargin * (draggedItem!!.getWidthInCells() - 1)
+                            draggedItem!!.getWidthInCells() * cellWidth - baseIconMargin * (draggedItem!!.getWidthInCells() - 1)
                         drawable.setBounds(
                             drawableX,
                             drawableY,
@@ -1549,7 +1553,9 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
         } else {
             0
         }
-        iconSize = min(cellWidth, cellHeight) - 2 * iconMargin
+        val cellSize = min(cellWidth, cellHeight)
+        iconSize = min(cellSize - 2 * baseIconMargin, maxIconSize)
+        iconMargin = (cellSize - iconSize) / 2
         pageIndicatorsYPos = (rowCount - 1) * cellHeight + extraYMargin
         for (i in 0 until columnCount) {
             for (j in 0 until rowCount) {
