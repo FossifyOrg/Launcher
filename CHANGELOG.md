@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New About page, and removed the Fossify Thank You promotion from the settings
 
 ### Fixed
+- microG can be launched from the app drawer again ([#114])
 - Removed the "fake version" warning that sent users to Fossify's Play Store page, and the hidden checks that blocked the colour customization after many launches
 - Fixed search and scrolling becoming slow after long use ([#431])
 - Fixed widgets losing configuration after changing grid size ([#197])
@@ -144,6 +145,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#100]: https://github.com/FossifyOrg/Launcher/issues/100
 [#103]: https://github.com/FossifyOrg/Launcher/issues/103
 [#106]: https://github.com/FossifyOrg/Launcher/issues/106
+[#114]: https://github.com/FossifyOrg/Launcher/issues/114
 [#115]: https://github.com/FossifyOrg/Launcher/issues/115
 [#146]: https://github.com/FossifyOrg/Launcher/issues/146
 [#170]: https://github.com/FossifyOrg/Launcher/issues/170
