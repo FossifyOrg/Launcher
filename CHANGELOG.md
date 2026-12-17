@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Home screen icons are only deleted when an app is uninstalled. Apps that are disabled or on an unmounted SD card keep their place and are shown greyed out until they are available again ([#69])
 
 ### Fixed
+- Fixed home screen icons disappearing with few columns and many rows, e.g. 2 × 10 in landscape on tablets and foldables
 - microG can be launched from the app drawer again ([#114])
 - Removed the "fake version" warning that sent users to Fossify's Play Store page, and the hidden checks that blocked the colour customization after many launches
 - Fixed search and scrolling becoming slow after long use ([#431])
