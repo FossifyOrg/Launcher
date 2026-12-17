@@ -444,7 +444,9 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                 val coveredFolder = gridItems.firstOrNull {
                     it.type == ITEM_TYPE_FOLDER
                         && it.left == coveredCell.x && it.top == coveredCell.y
-                        && it.page == draggedItem!!.page
+                        // the dragged item's page is where the drag started (always 0 from the
+                        // app drawer), so compare with the page that is shown; the dock is on every page
+                        && (it.docked || pager.isItemOnCurrentPage(it))
                 }
 
                 if (
