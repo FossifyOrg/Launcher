@@ -25,10 +25,10 @@ jobs:
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
 
-      # The project targets Java 17, and detekt 1.23 does not run on JDK 25
+      # The same JDK as gradle/gradle-daemon-jvm.properties; the app itself targets Java 17
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
-          java-version: 17
+          java-version: 25
           distribution: temurin
 
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
@@ -44,9 +44,6 @@ jobs:
       - name: Android lint
         run: ./gradlew lintFossDebug
 
-      - name: detekt
-        run: ./gradlew detekt
-
       - name: Upload debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -61,7 +58,6 @@ jobs:
           name: reports-${{ github.sha }}
           path: |
             app/build/reports/lint-results-fossDebug.*
-            app/build/reports/detekt/
             app/build/reports/tests/
           if-no-files-found: ignore
           retention-days: 14

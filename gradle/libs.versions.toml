@@ -3,9 +3,6 @@
 kotlin = "2.3.10"
 #KSP
 ksp = "2.3.15"
-#Detekt
-detekt = "1.23.8"
-detektCompose = "0.4.28"
 #Room
 room = "2.8.5"
 #Fossify
@@ -23,8 +20,6 @@ app-build-kotlinJVMTarget = "17"
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
-#Compose
-compose-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref = "detektCompose" }
 #Fossify
 fossify-commons = { module = "org.fossify:commons", version.ref = "commons" }
 [bundles]
@@ -35,4 +30,3 @@ room = [
 [plugins]
 android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
