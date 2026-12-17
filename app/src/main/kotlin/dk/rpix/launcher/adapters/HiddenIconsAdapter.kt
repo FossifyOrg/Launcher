@@ -14,6 +14,7 @@ import org.fossify.commons.extensions.realScreenSize
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.interfaces.RefreshRecyclerViewListener
 import org.fossify.commons.views.MyRecyclerView
+import dk.rpix.launcher.helpers.AppChangeMonitor
 import dk.rpix.launcher.R
 import dk.rpix.launcher.databinding.ItemHiddenIconBinding
 import dk.rpix.launcher.extensions.hiddenIconsDB
@@ -78,6 +79,8 @@ class HiddenIconsAdapter(
         ensureBackgroundThread {
             val selectedItems = getSelectedItems()
             activity.hiddenIconsDB.removeHiddenIcons(selectedItems)
+            // the unhidden apps are added back to the drawer when the home screen resumes
+            AppChangeMonitor.fullRefreshNeeded = true
             hiddenIcons.removeAll(selectedItems)
 
             activity.runOnUiThread {

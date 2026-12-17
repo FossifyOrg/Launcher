@@ -10,8 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed the "More Fossify apps" menu item and the automatic rating and donation prompts
 - New app icon
 - New About page, and removed the Fossify Thank You promotion from the settings
+- The app list is now updated when apps are installed, updated or uninstalled, instead of being rebuilt every time you return to the home screen ([#229], [#449])
+- Home screen icons of apps on an unmounted SD card are no longer deleted ([#69])
 
 ### Fixed
+- microG can be launched from the app drawer again ([#114])
 - Removed the "fake version" warning that sent users to Fossify's Play Store page, and the hidden checks that blocked the colour customization after many launches
 - Fixed search and scrolling becoming slow after long use ([#431])
 - Fixed widgets losing configuration after changing grid size ([#197])
@@ -140,16 +143,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#56]: https://github.com/FossifyOrg/Launcher/issues/56
 [#63]: https://github.com/FossifyOrg/Launcher/issues/63
 [#65]: https://github.com/FossifyOrg/Launcher/issues/65
+[#69]: https://github.com/FossifyOrg/Launcher/issues/69
 [#74]: https://github.com/FossifyOrg/Launcher/issues/74
 [#100]: https://github.com/FossifyOrg/Launcher/issues/100
 [#103]: https://github.com/FossifyOrg/Launcher/issues/103
 [#106]: https://github.com/FossifyOrg/Launcher/issues/106
+[#114]: https://github.com/FossifyOrg/Launcher/issues/114
 [#115]: https://github.com/FossifyOrg/Launcher/issues/115
 [#146]: https://github.com/FossifyOrg/Launcher/issues/146
 [#170]: https://github.com/FossifyOrg/Launcher/issues/170
 [#182]: https://github.com/FossifyOrg/Launcher/issues/182
 [#197]: https://github.com/FossifyOrg/Launcher/issues/197
 [#198]: https://github.com/FossifyOrg/Launcher/issues/198
+[#229]: https://github.com/FossifyOrg/Launcher/issues/229
 [#230]: https://github.com/FossifyOrg/Launcher/issues/230
 [#234]: https://github.com/FossifyOrg/Launcher/issues/234
 [#277]: https://github.com/FossifyOrg/Launcher/issues/277
@@ -158,6 +164,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#320]: https://github.com/FossifyOrg/Launcher/issues/320
 [#331]: https://github.com/FossifyOrg/Launcher/issues/331
 [#431]: https://github.com/FossifyOrg/Launcher/issues/431
+[#449]: https://github.com/FossifyOrg/Launcher/issues/449
 
 [Unreleased]: https://github.com/FossifyOrg/Launcher/compare/1.10.0...HEAD
 [1.10.0]: https://github.com/FossifyOrg/Launcher/compare/1.9.0...1.10.0
