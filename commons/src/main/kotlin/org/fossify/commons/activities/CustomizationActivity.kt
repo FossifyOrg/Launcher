@@ -13,7 +13,6 @@ import org.fossify.commons.dialogs.ColorPickerDialog
 import org.fossify.commons.dialogs.ConfirmationAdvancedDialog
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.LineColorPickerDialog
-import org.fossify.commons.dialogs.PurchaseThankYouDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.applyFontToViewRecursively
 import org.fossify.commons.extensions.baseConfig
@@ -28,7 +27,6 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getThemeId
 import org.fossify.commons.extensions.isDynamicTheme
 import org.fossify.commons.extensions.isFontFile
-import org.fossify.commons.extensions.hasThankYouUnlock
 import org.fossify.commons.extensions.isThankYouFontsSupported
 import org.fossify.commons.extensions.isSystemInDarkMode
 import org.fossify.commons.extensions.isThankYouInstalled
@@ -606,13 +604,6 @@ class CustomizationActivity : BaseSimpleActivity() {
         RadioGroupDialog(this, items, curFontType) { selected ->
             val selectedType = selected as Int
             if (selectedType == FONT_TYPE_CUSTOM) {
-                if (
-                    resources.getBoolean(R.bool.is_google_play_build)
-                    && !hasThankYouUnlock()
-                ) {
-                    PurchaseThankYouDialog(this)
-                    return@RadioGroupDialog
-                }
                 openFontFilePicker()
             } else {
                 curFontType = selectedType
@@ -838,7 +829,6 @@ class CustomizationActivity : BaseSimpleActivity() {
 
             else -> {
                 binding.applyToAllSwitch.isChecked = false
-                PurchaseThankYouDialog(this)
             }
         }
     }
@@ -911,9 +901,9 @@ class CustomizationActivity : BaseSimpleActivity() {
     private fun getMaterialYouString() = getString(R.string.system_default)
 
     private fun showOrHideThankYouFeatures() {
+        // Shared themes need the Fossify Thank You app; the section is not offered without it
         val showThankYouFeatures = canAccessGlobalConfig()
-                || resources.getBoolean(R.bool.is_google_play_build)
-        binding.applyToAllNote.beVisibleIf(!canAccessGlobalConfig())
+        binding.applyToAllNote.beVisibleIf(false)
         binding.applyToAllHolder.beVisibleIf(showThankYouFeatures)
         binding.applyToAllDivider.root.beVisibleIf(showThankYouFeatures)
         binding.settingsAllFossifyAppsLabel.beVisibleIf(showThankYouFeatures)

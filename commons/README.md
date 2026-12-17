@@ -10,6 +10,9 @@ Rpix Launcher on 2026-12-17, and the original copyright notices are kept.
   the "fake version" dialog (which opened Fossify's Play Store page), the refusal to open
   the colour customization after 100 launches, and the closing of the primary colour
   picker after 50 launches.
+- Removed the prompts to buy Fossify Thank You from the colour customization: a custom font
+  file can always be chosen, and theme sharing across Fossify apps is offered only when
+  Fossify Thank You is already installed.
 - Removed the detekt and Maven publishing configuration; the module is built as part of
   Rpix Launcher.
 
