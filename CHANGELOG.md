@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New About page, and removed the Fossify Thank You promotion from the settings
 
 ### Fixed
+- Removed the "fake version" warning that sent users to Fossify's Play Store page, and the hidden checks that blocked the colour customization after many launches
 - Fixed search and scrolling becoming slow after long use ([#431])
 - Fixed widgets losing configuration after changing grid size ([#197])
 - Fixed duplicated widget rendering on the home screen ([#320])
