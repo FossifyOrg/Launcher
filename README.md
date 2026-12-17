@@ -1,5 +1,7 @@
 # Rpix Launcher
 
+<img alt="Logo" src="graphics/icon.webp" width="120" />
+
 Rpix Launcher is your gateway to a fast, personalized, and privacy-first home screen experience.
 No ads, no bloat – just a smooth, efficient launcher designed to fit your unique style and
 preferences.
@@ -37,7 +39,8 @@ Rpix Launcher is a fork of [Fossify Launcher](https://github.com/FossifyOrg/Laun
 based on Simple Launcher. Thanks to the Fossify and Simple Mobile Tools contributors for the work
 this launcher is built on. Rpix Launcher is not affiliated with or endorsed by Fossify.
 
-The app still uses the [Fossify Commons](https://github.com/FossifyOrg/Commons) library.
+The app includes a modified copy of the [Fossify Commons](https://github.com/FossifyOrg/Commons)
+library in [`commons/`](commons/README.md), which lists the changes.
 
 ## License
 

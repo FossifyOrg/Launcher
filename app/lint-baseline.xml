@@ -1029,17 +1029,6 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.bool.show_donate_in_about` appears to be unused"
-        errorLine1="    &lt;bool name=&quot;show_donate_in_about&quot;>true&lt;/bool>"
-        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/foss/res/values/bools.xml"
-            line="3"
-            column="11"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.dimen.icon_long_press_anchor_offset_y` appears to be unused"
         errorLine1="    &lt;dimen name=&quot;icon_long_press_anchor_offset_y&quot;>150dp&lt;/dimen>"
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -1068,28 +1057,6 @@
         <location
             file="src/main/res/values/dimens.xml"
             line="13"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.ic_launcher_amber_background` appears to be unused"
-        errorLine1="    &lt;color name=&quot;ic_launcher_amber_background&quot;>#106D20&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/ic_launcher_amber_background.xml"
-            line="3"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.ic_launcher_blue_background` appears to be unused"
-        errorLine1="    &lt;color name=&quot;ic_launcher_blue_background&quot;>#106D20&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/ic_launcher_blue_background.xml"
-            line="3"
             column="12"/>
     </issue>
 

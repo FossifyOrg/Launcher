@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Rpix Launcher</string>
+    <string name="about_source_code_value">github.com/lianergoist/Launcher</string>
+    <string name="about_gpl">GNU General Public License v3.0</string>
+    <string name="about_license_apache">Apache License 2.0</string>
+    <string name="about_license_glide">BSD, part MIT and Apache License 2.0</string>
 </resources>

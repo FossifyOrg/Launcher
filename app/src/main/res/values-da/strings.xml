@@ -19,4 +19,18 @@
     <string name="lock_device_admin_hint">Du skal give administrator-tilladelse for at bruge dobbelttryk for at låse skærmen. Bemærk, at appen kan først afinstalleres, når tilladelsen er fjernet.</string>
     <string name="lock_device_admin_warning">Deaktivering af administratortilladelser vil deaktivere funktionen dobbelttryk for at låse skærmen.</string>
     <string name="show_app_labels">Vis app-navne</string>
+
+    <!-- About -->
+    <string name="about_description">En hurtig, reklamefri startskærm til Android med åben kildekode.</string>
+    <string name="about_project">Projekt</string>
+    <string name="about_source_code">Kildekode</string>
+    <string name="about_report_problem">Rapportér et problem</string>
+    <string name="about_report_problem_summary">Fejl og idéer på GitHub</string>
+    <string name="about_changelog">Ændringslog</string>
+    <string name="about_changelog_summary">Hvad der er ændret i hver version</string>
+    <string name="about_license">Licens</string>
+    <string name="about_gpl_summary">Fri software: du må bruge, undersøge, dele og ændre den</string>
+    <string name="about_based_on">Baseret på Fossify Launcher</string>
+    <string name="about_based_on_summary">Rpix Launcher er en fork af Fossify Launcher og er ikke tilknyttet Fossify</string>
+    <string name="about_license_gpl_with_bundled">GNU General Public License v3.0, med de biblioteker den indeholder</string>
 </resources>

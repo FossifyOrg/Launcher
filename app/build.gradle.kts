@@ -131,7 +131,7 @@ android {
 }
 
 dependencies {
-    implementation(libs.fossify.commons)
+    implementation(project(":commons"))
 
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)

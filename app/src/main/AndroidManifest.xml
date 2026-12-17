@@ -72,7 +72,7 @@
         </activity>
 
         <activity
-            android:name="org.fossify.commons.activities.AboutActivity"
+            android:name=".activities.AboutActivity"
             android:exported="false"
             android:label="@string/about"
             android:parentActivityName=".activities.SettingsActivity" />
