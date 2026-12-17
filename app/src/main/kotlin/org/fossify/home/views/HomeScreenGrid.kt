@@ -211,10 +211,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                     || sideMargins.bottom != newBottom
             if (marginsChanged) {
                 sideMargins.set(newLeft, newTop, newRight, newBottom)
-                cells.clear()
-                gridCenters.clear()
-                isFirstDraw = true
-                redrawGrid()
+                relayoutGrid()
             }
 
             insets
@@ -256,6 +253,38 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                     providers.firstOrNull { it.provider.className == item.className }
             }
 
+            redrawGrid()
+        }
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (oldw != 0 && oldh != 0 && (w != oldw || h != oldh)) {
+            // e.g. on rotation, Android 16 ignores the portrait lock on large screens
+            relayoutGrid()
+        }
+    }
+
+    // Recalculate the cells for the current size and move the existing widget views,
+    // instead of creating them again, which would stack duplicates on top of each other
+    private fun relayoutGrid() {
+        cells.clear()
+        gridCenters.clear()
+        hideResizeLines()
+        closeFolder()
+        post {
+            if (width == 0 || height == 0) {
+                return@post
+            }
+
+            fillCellSizes()
+            widgetViews.forEach { widgetView ->
+                val item = gridItems.firstOrNull {
+                    it.type == ITEM_TYPE_WIDGET && it.widgetId == widgetView.tag
+                } ?: return@forEach
+                updateWidgetPositionAndSize(widgetView, item)
+                widgetView.requestLayout()
+            }
             redrawGrid()
         }
     }
