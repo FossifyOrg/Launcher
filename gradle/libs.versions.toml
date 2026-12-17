@@ -5,6 +5,8 @@ kotlin = "2.3.10"
 ksp = "2.3.15"
 #Room
 room = "2.8.5"
+#Tests
+junit = "4.13.2"
 #Gradle
 gradlePlugins-agp = "9.5.3"
 #build
@@ -53,6 +55,8 @@ gson = "2.14.0"
 #jodaTime
 jodaTime = "2.14.3"
 [libraries]
+#Tests
+junit = { module = "junit:junit", version.ref = "junit" }
 #Room
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
