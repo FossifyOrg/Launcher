@@ -85,6 +85,7 @@ import dk.rpix.launcher.helpers.ITEM_TYPE_FOLDER
 import dk.rpix.launcher.helpers.ITEM_TYPE_ICON
 import dk.rpix.launcher.helpers.ITEM_TYPE_SHORTCUT
 import dk.rpix.launcher.helpers.ITEM_TYPE_WIDGET
+import dk.rpix.launcher.helpers.AppChangeMonitor
 import dk.rpix.launcher.helpers.IconCache
 import dk.rpix.launcher.helpers.REQUEST_ALLOW_BINDING_WIDGET
 import dk.rpix.launcher.helpers.REQUEST_CONFIGURE_WIDGET
@@ -101,7 +102,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-class MainActivity : SimpleActivity(), FlingListener {
+class MainActivity : SimpleActivity(), FlingListener, AppChangeMonitor.Listener {
     private var mTouchDownX = -1
     private var mTouchDownY = -1
     private var mAllAppsFragmentY = 0
@@ -132,6 +133,9 @@ class MainActivity : SimpleActivity(), FlingListener {
         private const val ANIMATION_DURATION = 150L
         private const val APP_DRAWER_CLOSE_DELAY = 300L
         private const val APP_DRAWER_STATE = "app_drawer_state"
+
+        // Serializes changes to the app list from the full refresh and from package events
+        private val appListLock = Any()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -182,6 +186,9 @@ class MainActivity : SimpleActivity(), FlingListener {
         }
 
         setupWallpaperColorListener()
+
+        AppChangeMonitor.register(this)
+        AppChangeMonitor.listener = this
     }
 
     private fun setupWallpaperColorListener() {
@@ -285,7 +292,15 @@ class MainActivity : SimpleActivity(), FlingListener {
             }
 
             binding.allAppsFragment.root.gotLaunchers(IconCache.launchers)
-            refreshLaunchers()
+
+            // Installs, updates and uninstalls arrive through AppChangeMonitor; the full rebuild
+            // runs only at process start or when an event was missed
+            if (AppChangeMonitor.fullRefreshNeeded) {
+                AppChangeMonitor.fullRefreshNeeded = false
+                synchronized(appListLock) {
+                    refreshLaunchers()
+                }
+            }
         }
 
         binding.homeScreenGrid.root.resizeGrid(
@@ -308,6 +323,9 @@ class MainActivity : SimpleActivity(), FlingListener {
 
     override fun onDestroy() {
         super.onDestroy()
+        if (AppChangeMonitor.listener === this) {
+            AppChangeMonitor.listener = null
+        }
         if (isOreoMr1Plus() && wallpaperColorChangeListener != null) {
             WallpaperManager.getInstance(this)
                 .removeOnColorsChangedListener(wallpaperColorChangeListener!!)
@@ -347,11 +365,8 @@ class MainActivity : SimpleActivity(), FlingListener {
         super.onActivityResult(requestCode, resultCode, resultData)
 
         when (requestCode) {
-            UNINSTALL_APP_REQUEST_CODE -> {
-                ensureBackgroundThread {
-                    refreshLaunchers()
-                }
-            }
+            // An uninstall arrives through AppChangeMonitor.onPackageRemoved
+            UNINSTALL_APP_REQUEST_CODE -> {}
 
             REQUEST_ALLOW_BINDING_WIDGET -> mActionOnCanBindWidget?.invoke(resultCode == RESULT_OK)
             REQUEST_CONFIGURE_WIDGET -> mActionOnWidgetConfiguredWidget?.invoke(resultCode == RESULT_OK)
@@ -633,6 +648,39 @@ class MainActivity : SimpleActivity(), FlingListener {
         }
     }
 
+    override fun onPackagesChanged(packageNames: Set<String>) {
+        ensureBackgroundThread {
+            synchronized(appListLock) {
+                val updated = loadAppLaunchers(packageNames)
+                // a package can stop having a launcher activity; its home screen items are kept
+                (packageNames - updated.map { it.packageName }.toSet()).forEach {
+                    launchersDB.deleteApp(it)
+                }
+
+                IconCache.launchers =
+                    IconCache.launchers.filterNot { it.packageName in packageNames } + updated
+                onAppListChanged()
+            }
+        }
+    }
+
+    override fun onPackageRemoved(packageName: String) {
+        ensureBackgroundThread {
+            synchronized(appListLock) {
+                launchersDB.deleteApp(packageName)
+                homeScreenGridItemsDB.deleteByPackageName(packageName)
+                IconCache.launchers = IconCache.launchers.filterNot { it.packageName == packageName }
+                onAppListChanged()
+            }
+        }
+    }
+
+    private fun onAppListChanged() {
+        binding.allAppsFragment.root.gotLaunchers(IconCache.launchers)
+        binding.widgetsFragment.root.getAppWidgets()
+        binding.homeScreenGrid.root.fetchGridItems()
+    }
+
     fun isAllAppsFragmentExpanded() = binding.allAppsFragment.root.y != mScreenHeight.toFloat()
 
     private fun isWidgetsFragmentExpanded() =
@@ -898,6 +946,11 @@ class MainActivity : SimpleActivity(), FlingListener {
         ensureBackgroundThread {
             val hiddenIcon = HiddenIcon(null, item.packageName, item.activityName, item.title, null)
             hiddenIconsDB.insert(hiddenIcon)
+            synchronized(appListLock) {
+                IconCache.launchers = IconCache.launchers.filterNot {
+                    it.getLauncherIdentifier() == item.getItemIdentifier()
+                }
+            }
 
             runOnUiThread {
                 binding.allAppsFragment.root.onIconHidden(item)
@@ -1093,8 +1146,11 @@ class MainActivity : SimpleActivity(), FlingListener {
         binding.homeScreenGrid.root.nextPage(redraw = true)
     }
 
+    fun getAllAppLaunchers(): ArrayList<AppLauncher> = loadAppLaunchers(packageNames = null)
+
+    /** Loads the launcher activities of [packageNames], or of all apps when it is null, and stores them. */
     @SuppressLint("WrongConstant")
-    fun getAllAppLaunchers(): ArrayList<AppLauncher> {
+    private fun loadAppLaunchers(packageNames: Set<String>?): ArrayList<AppLauncher> {
         val hiddenIcons = hiddenIconsDB.getHiddenIcons().map {
             it.getIconIdentifier()
         }
@@ -1104,7 +1160,16 @@ class MainActivity : SimpleActivity(), FlingListener {
         intent.addCategory(Intent.CATEGORY_LAUNCHER)
 
         val simpleLauncher = applicationContext.packageName
-        val list = packageManager.queryIntentActivities(intent, PackageManager.PERMISSION_GRANTED)
+        val list = if (packageNames == null) {
+            packageManager.queryIntentActivities(intent, PackageManager.PERMISSION_GRANTED)
+        } else {
+            packageNames.flatMap {
+                packageManager.queryIntentActivities(
+                    Intent(intent).setPackage(it),
+                    PackageManager.PERMISSION_GRANTED
+                )
+            }
+        }
         for (info in list) {
             val componentInfo = info.activityInfo.applicationInfo
             val packageName = componentInfo.packageName
