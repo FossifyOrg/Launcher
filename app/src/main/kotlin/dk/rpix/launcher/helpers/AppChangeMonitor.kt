@@ -16,7 +16,7 @@ import android.os.UserHandle
  */
 object AppChangeMonitor {
     interface Listener {
-        /** The launcher activities of these packages were added or changed, e.g. installed or updated. */
+        /** The launcher activities of these packages were added, changed or became unavailable, e.g. by an install, update or unmounted SD card. */
         fun onPackagesChanged(packageNames: Set<String>)
 
         /** These packages were uninstalled. */
@@ -61,7 +61,9 @@ object AppChangeMonitor {
             user: UserHandle,
             replacing: Boolean
         ) {
-            // Apps on an unmounted SD card are only temporarily gone: keep their items
+            // Apps on an unmounted SD card are only temporarily gone: they leave the app drawer,
+            // but their home screen items are kept and shown as unavailable
+            changed(user, packageNames.toSet())
         }
     }
 

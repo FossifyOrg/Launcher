@@ -58,6 +58,7 @@ import dk.rpix.launcher.activities.MainActivity
 import dk.rpix.launcher.databinding.HomeScreenGridBinding
 import dk.rpix.launcher.extensions.config
 import dk.rpix.launcher.extensions.getDrawableForPackageName
+import dk.rpix.launcher.extensions.getHomeIconDrawable
 import dk.rpix.launcher.extensions.homeScreenGridItemsDB
 import dk.rpix.launcher.helpers.ITEM_TYPE_FOLDER
 import dk.rpix.launcher.helpers.ITEM_TYPE_ICON
@@ -240,7 +241,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
             gridItems = context.homeScreenGridItemsDB.getAllItems() as ArrayList<HomeScreenGridItem>
             gridItems.toImmutableList().forEach { item ->
                 if (item.type == ITEM_TYPE_ICON) {
-                    item.drawable = context.getDrawableForPackageName(item.packageName)
+                    item.drawable = context.getHomeIconDrawable(item.packageName)
                 } else if (item.type == ITEM_TYPE_FOLDER) {
                     item.drawable = item.toFolder().generateDrawable()
                 } else if (item.type == ITEM_TYPE_SHORTCUT) {
@@ -391,8 +392,11 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
             if (draggedItem?.type == ITEM_TYPE_FOLDER) {
                 draggedItem!!.drawable = draggedGridItem.toFolder().generateDrawable()
             } else {
-                draggedItem!!.drawable =
+                draggedItem!!.drawable = if (draggedGridItem.type == ITEM_TYPE_ICON) {
+                    context.getHomeIconDrawable(draggedGridItem.packageName)
+                } else {
                     context.getDrawableForPackageName(draggedGridItem.packageName)
+                }
             }
         }
 
