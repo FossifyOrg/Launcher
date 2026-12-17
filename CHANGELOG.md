@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- Renamed to Rpix Launcher, a fork of Fossify Launcher, with the new app ID `dk.rpix.launcher`
+- Removed the "More Fossify apps" menu item and the automatic rating and donation prompts
+
 ### Fixed
 - Fixed search and scrolling becoming slow after long use ([#431])
 - Fixed widgets losing configuration after changing grid size ([#197])

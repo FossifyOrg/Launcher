@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        Overrides the flag from Fossify Commons. Commons uses it only to decide whether to show
+        its automatic rating and donation prompts, which ask users to rate the app and to donate
+        to Fossify. Rpix Launcher is not a Fossify app, so the prompts are turned off.
+    -->
+    <bool name="is_paid_app" tools:ignore="UnusedResources">true</bool>
+</resources>
