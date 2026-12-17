@@ -1,6 +1,5 @@
 package dk.rpix.launcher.models
 
-import android.graphics.drawable.Drawable
 import androidx.room.*
 import org.fossify.commons.extensions.normalizeString
 import org.fossify.commons.helpers.SORT_BY_TITLE
@@ -13,12 +12,10 @@ data class AppLauncher(
     @ColumnInfo(name = "package_name") var packageName: String,
     @ColumnInfo(name = "activity_name") var activityName: String,   // some apps create multiple icons, this is needed at clicking them
     @ColumnInfo(name = "order") var order: Int,
-    @ColumnInfo(name = "thumbnail_color") var thumbnailColor: Int,
-
-    @Ignore var drawable: Drawable?
+    @ColumnInfo(name = "thumbnail_color") var thumbnailColor: Int
 ) : Comparable<AppLauncher> {
 
-    constructor() : this(null, "", "", "", 0, 0, null)
+    constructor() : this(null, "", "", "", 0, 0)
 
     companion object {
         var sorting = 0

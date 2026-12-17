@@ -18,6 +18,10 @@ import dk.rpix.launcher.activities.MainActivity
 import dk.rpix.launcher.adapters.LaunchersAdapter
 import dk.rpix.launcher.databinding.AllAppsFragmentBinding
 import dk.rpix.launcher.extensions.config
+import dk.rpix.launcher.extensions.drawerIconLoadSize
+import dk.rpix.launcher.extensions.homeIconLoadSize
+import dk.rpix.launcher.helpers.AppIconCache
+import androidx.core.graphics.drawable.toDrawable
 import dk.rpix.launcher.extensions.launchApp
 import dk.rpix.launcher.extensions.setupDrawerBackground
 import dk.rpix.launcher.helpers.ITEM_TYPE_ICON
@@ -236,7 +240,11 @@ class AllAppsFragment(
             icon = null,
             docked = false,
             parentId = null,
-            drawable = appLauncher.drawable
+            drawable = AppIconCache.getCached(
+                context, appLauncher.packageName, appLauncher.activityName, context.homeIconLoadSize
+            )?.toDrawable(resources) ?: AppIconCache.getCached(
+                context, appLauncher.packageName, appLauncher.activityName, context.drawerIconLoadSize
+            )?.toDrawable(resources)
         )
 
         activity?.showHomeIconMenu(x, y, gridItem, true)
