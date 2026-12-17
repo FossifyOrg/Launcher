@@ -13,4 +13,5 @@
     <dimen name="min_folder_view_height">200dp</dimen>
     <dimen name="max_folder_view_height">500dp</dimen>
     <dimen name="menu_icon_size">24dp</dimen>
+    <dimen name="about_icon_size">96dp</dimen>
 </resources>

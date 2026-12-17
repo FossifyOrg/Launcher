@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Renamed to Rpix Launcher, a fork of Fossify Launcher, with the new app ID `dk.rpix.launcher`
 - Removed the "More Fossify apps" menu item and the automatic rating and donation prompts
+- New app icon
+- New About page, and removed the Fossify Thank You promotion from the settings
 
 ### Fixed
 - Fixed search and scrolling becoming slow after long use ([#431])

@@ -12,9 +12,7 @@ import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.isTiramisuPlus
-import org.fossify.commons.models.FAQItem
 import org.fossify.commons.models.RadioItem
-import dk.rpix.launcher.BuildConfig
 import dk.rpix.launcher.R
 import dk.rpix.launcher.databinding.ActivitySettingsBinding
 import dk.rpix.launcher.extensions.config
@@ -262,30 +260,6 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun launchAbout() {
-        val licenses = 0L
-        val faqItems = ArrayList<FAQItem>()
-
-        if (resources.getBoolean(org.fossify.commons.R.bool.is_google_play_build)) {
-            faqItems.add(
-                FAQItem(
-                    title = org.fossify.commons.R.string.faq_2_title_commons,
-                    text = org.fossify.commons.R.string.faq_2_text_commons
-                )
-            )
-            faqItems.add(
-                FAQItem(
-                    title = org.fossify.commons.R.string.faq_6_title_commons,
-                    text = org.fossify.commons.R.string.faq_6_text_commons
-                )
-            )
-        }
-
-        startAboutActivity(
-            appNameId = R.string.app_name,
-            licenseMask = licenses,
-            versionName = BuildConfig.VERSION_NAME,
-            faqItems = faqItems,
-            showFAQBeforeMail = true
-        )
+        startActivity(Intent(applicationContext, AboutActivity::class.java))
     }
 }

@@ -23,4 +23,18 @@
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
     -->
+
+    <!-- About -->
+    <string name="about_description">A fast, ad-free and open-source home screen for Android.</string>
+    <string name="about_project">Project</string>
+    <string name="about_source_code">Source code</string>
+    <string name="about_report_problem">Report a problem</string>
+    <string name="about_report_problem_summary">Bugs and ideas on GitHub</string>
+    <string name="about_changelog">Changelog</string>
+    <string name="about_changelog_summary">What has changed in each version</string>
+    <string name="about_license">License</string>
+    <string name="about_gpl_summary">Free software: you may use, study, share and change it</string>
+    <string name="about_based_on">Based on Fossify Launcher</string>
+    <string name="about_based_on_summary">Rpix Launcher is a fork of Fossify Launcher and is not affiliated with Fossify</string>
+    <string name="about_license_gpl_with_bundled">GNU General Public License v3.0, with the libraries it includes</string>
 </resources>
