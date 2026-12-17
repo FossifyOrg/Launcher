@@ -7,6 +7,8 @@ ksp = "2.3.15"
 room = "2.8.5"
 #Tests
 junit = "4.13.2"
+androidx-test-runner = "1.7.0"
+androidx-test-ext-junit = "1.3.0"
 #Gradle
 gradlePlugins-agp = "9.5.3"
 #build
@@ -57,6 +59,9 @@ jodaTime = "2.14.3"
 [libraries]
 #Tests
 junit = { module = "junit:junit", version.ref = "junit" }
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-test-runner" }
+androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-test-ext-junit" }
+androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
 #Room
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
