@@ -24,6 +24,7 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
 import android.util.AttributeSet
+import android.util.LruCache
 import android.util.Size
 import android.util.SizeF
 import android.view.MotionEvent
@@ -111,6 +112,10 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
     private var currentPageIndicatorPaint: Paint
     private var folderBackgroundPaint: Paint
     private var folderIconBackgroundPaint: Paint
+
+    // Built once and reused while nothing they depend on changes, instead of on every frame
+    private val folderPreviewCache = HashMap<Long, Pair<String, Drawable?>>()
+    private val labelLayoutCache = LruCache<String, StaticLayout>(LABEL_LAYOUT_CACHE_SIZE)
     private var draggedItem: HomeScreenGridItem? = null
     private var resizedWidget: HomeScreenGridItem? = null
     private var isFirstDraw = true
@@ -1436,18 +1441,12 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                 )
                 val textX = folderRect.left + folderPadding
                 val textY = folderRect.top + folderPadding
-                val staticLayout = StaticLayout.Builder
-                    .obtain(
-                        folder.item.title,
-                        0,
-                        folder.item.title.length,
-                        folderTitleTextPaint,
-                        (folderRect.width() - 2 * folderPadding * folder.scale).toInt()
-                    )
-                    .setMaxLines(1)
-                    .setEllipsize(TextUtils.TruncateAt.END)
-                    .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                    .build()
+                val staticLayout = getLabelLayout(
+                    text = folder.item.title,
+                    paint = folderTitleTextPaint,
+                    width = (folderRect.width() - 2 * folderPadding * folder.scale).toInt(),
+                    maxLines = 1
+                )
 
                 withTranslation(textX, textY) {
                     staticLayout.draw(canvas)
@@ -1930,10 +1929,11 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
         if (item.id != draggedItem?.id) {
             val drawableX = cell.left + iconMargin
 
+            // each item has its own drawable, so it can be drawn directly without a copy per frame
             val drawable = if (item.type == ITEM_TYPE_FOLDER) {
-                item.toFolder().generateDrawable()
+                item.toFolder().getPreview()
             } else {
-                item.drawable?.constantState?.newDrawable()?.mutate()
+                item.drawable
             }
 
             if (item.docked) {
@@ -1962,18 +1962,12 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                     } else {
                         contrastTextPaint
                     }
-                    val staticLayout = StaticLayout.Builder
-                        .obtain(
-                            item.title,
-                            0,
-                            item.title.length,
-                            textPaintToUse,
-                            cellWidth - 2 * labelSideMargin
-                        )
-                        .setMaxLines(2)
-                        .setEllipsize(TextUtils.TruncateAt.END)
-                        .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                        .build()
+                    val staticLayout = getLabelLayout(
+                        text = item.title,
+                        paint = textPaintToUse,
+                        width = cellWidth - 2 * labelSideMargin,
+                        maxLines = 2
+                    )
 
                     withTranslation(textX, textY) {
                         staticLayout.draw(this)
@@ -1983,6 +1977,25 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
 
             drawable?.draw(this)
         }
+    }
+
+    /**
+     * A layout for a label, reused while its text, width and font stay the same. The color is not
+     * part of the key: a layout draws with the current state of its paint.
+     */
+    private fun getLabelLayout(text: String, paint: TextPaint, width: Int, maxLines: Int): StaticLayout {
+        val key = "${System.identityHashCode(paint)}|${paint.textSize}|" +
+                "${System.identityHashCode(paint.typeface)}|$width|$maxLines|$text"
+        labelLayoutCache.get(key)?.let { return it }
+
+        val layout = StaticLayout.Builder
+            .obtain(text, 0, text.length, paint, max(width, 0))
+            .setMaxLines(maxLines)
+            .setEllipsize(TextUtils.TruncateAt.END)
+            .setAlignment(Layout.Alignment.ALIGN_CENTER)
+            .build()
+        labelLayoutCache.put(key, layout)
+        return layout
     }
 
     private fun Rect.withOffset(offsetX: Int, offsetY: Int, block: Rect.() -> Unit) {
@@ -2044,13 +2057,30 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                 .filter { it.isSingleCellType() && it.parentId == item.id }
         }
 
+        /** The folder's icon, built again only when its apps, their icons or the icon size change. */
+        fun getPreview(): Drawable? {
+            val id = item.id ?: return generateDrawable()
+            val key = getItems().joinToString(
+                separator = ",",
+                prefix = "$iconSize|${folderIconBackgroundPaint.color}|"
+            ) { "${it.id}:${it.left}:${System.identityHashCode(it.drawable)}" }
+
+            folderPreviewCache[id]?.let { (cachedKey, preview) ->
+                if (cachedKey == key) return preview
+            }
+
+            val preview = generateDrawable()
+            folderPreviewCache[id] = key to preview
+            return preview
+        }
+
         fun generateDrawable(): Drawable? {
             if (iconSize == 0) {
                 return null
             }
 
             val items = getItems()
-            val itemsCount = getItems().count()
+            val itemsCount = items.count()
 
             if (itemsCount == 0) {
                 return null
@@ -2240,6 +2270,9 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
         private const val FOLDER_OPEN_HOLD_THRESHOLD = 500L
         private const val FOLDER_CLOSE_HOLD_THRESHOLD = 300L
         private const val FOLDER_ANIMATION_DURATION = 200L
+
+        // enough for every label on a few pages, the dock and an open folder
+        private const val LABEL_LAYOUT_CACHE_SIZE = 200
     }
 }
 
