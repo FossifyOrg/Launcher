@@ -45,6 +45,7 @@ object AppChangeMonitor {
 
         override fun onPackageRemoved(packageName: String, user: UserHandle) {
             if (!isCurrentUser(user)) return
+            AppIconCache.evict(packageName)
             listener?.onPackageRemoved(packageName) ?: run { fullRefreshNeeded = true }
         }
 
@@ -76,6 +77,8 @@ object AppChangeMonitor {
 
     private fun changed(user: UserHandle, packageNames: Set<String>) {
         if (!isCurrentUser(user)) return
+        // an update can bring a new icon
+        packageNames.forEach { AppIconCache.evict(it) }
         listener?.onPackagesChanged(packageNames) ?: run { fullRefreshNeeded = true }
     }
 

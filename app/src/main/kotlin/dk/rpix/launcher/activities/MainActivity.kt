@@ -36,7 +36,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.animation.DecelerateInterpolator
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.graphics.drawable.toBitmap
-import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
 import androidx.core.view.GestureDetectorCompat
 import androidx.core.view.isVisible
@@ -135,6 +134,7 @@ class MainActivity : SimpleActivity(), FlingListener, AppChangeMonitor.Listener 
         private const val ANIMATION_DURATION = 150L
         private const val APP_DRAWER_CLOSE_DELAY = 300L
         private const val APP_DRAWER_STATE = "app_drawer_state"
+        private const val PLACEHOLDER_SAMPLE_SIZE = 16
 
         // Serializes changes to the app list from the full refresh and from package events
         private val appListLock = Any()
@@ -1208,12 +1208,11 @@ class MainActivity : SimpleActivity(), FlingListener, AppChangeMonitor.Listener 
                 ?: getDrawableForPackageName(packageName)
                 ?: continue
 
-            val bitmap = drawable.toBitmap(
-                width = max(drawable.intrinsicWidth, 1),
-                height = max(drawable.intrinsicHeight, 1),
-                config = Bitmap.Config.ARGB_8888
+            // the icon itself is loaded later by AppIconCache, at the size it is drawn; a small
+            // copy is enough for the placeholder color shown until then
+            val placeholderColor = calculateAverageColor(
+                drawable.toBitmap(PLACEHOLDER_SAMPLE_SIZE, PLACEHOLDER_SAMPLE_SIZE, Bitmap.Config.ARGB_8888)
             )
-            val placeholderColor = calculateAverageColor(bitmap)
             allApps.add(
                 AppLauncher(
                     id = null,
@@ -1221,8 +1220,7 @@ class MainActivity : SimpleActivity(), FlingListener, AppChangeMonitor.Listener 
                     packageName = packageName,
                     activityName = activityName,
                     order = 0,
-                    thumbnailColor = placeholderColor,
-                    drawable = bitmap.toDrawable(resources)
+                    thumbnailColor = placeholderColor
                 )
             )
         }

@@ -1,7 +1,6 @@
 package dk.rpix.launcher.adapters
 
 import android.annotation.SuppressLint
-import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -9,10 +8,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.bumptech.glide.request.target.DrawableImageViewTarget
-import com.bumptech.glide.request.transition.Transition
 import com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getColoredDrawableWithColor
@@ -23,6 +18,8 @@ import dk.rpix.launcher.activities.SimpleActivity
 import dk.rpix.launcher.databinding.ItemLauncherLabelBinding
 import dk.rpix.launcher.extensions.animateScale
 import dk.rpix.launcher.extensions.config
+import dk.rpix.launcher.extensions.drawerIconLoadSize
+import dk.rpix.launcher.helpers.AppIconCache
 import dk.rpix.launcher.interfaces.AllAppsListener
 import dk.rpix.launcher.models.AppLauncher
 
@@ -35,6 +32,7 @@ class LaunchersAdapter(
 
     private var textColor = activity.getProperTextColor()
     private var iconPadding = 0
+    private val iconSize = activity.drawerIconLoadSize
 
     init {
         setHasStableIds(true)
@@ -91,26 +89,28 @@ class LaunchersAdapter(
                 binding.launcherLabel.beVisibleIf(activity.config.showDrawerAppLabels)
                 binding.launcherIcon.setPadding(iconPadding, iconPadding, iconPadding, 0)
 
-                if (launcher.drawable != null && binding.launcherIcon.tag == true) {
-                    binding.launcherIcon.setImageDrawable(launcher.drawable)
+                val identifier = launcher.getLauncherIdentifier()
+                binding.launcherIcon.tag = identifier
+                val cached = AppIconCache.getCached(
+                    activity, launcher.packageName, launcher.activityName, iconSize
+                )
+                if (cached != null) {
+                    binding.launcherIcon.setImageBitmap(cached)
                 } else {
-                    val placeholderDrawable = activity.resources.getColoredDrawableWithColor(
-                        drawableId = R.drawable.placeholder_drawable,
-                        color = launcher.thumbnailColor
+                    binding.launcherIcon.setImageDrawable(
+                        activity.resources.getColoredDrawableWithColor(
+                            drawableId = R.drawable.placeholder_drawable,
+                            color = launcher.thumbnailColor
+                        )
                     )
-                    Glide.with(activity)
-                        .load(launcher.drawable)
-                        .placeholder(placeholderDrawable)
-                        .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                        .into(object : DrawableImageViewTarget(binding.launcherIcon) {
-                            override fun onResourceReady(
-                                resource: Drawable,
-                                transition: Transition<in Drawable>?
-                            ) {
-                                super.onResourceReady(resource, transition)
-                                view.tag = true
-                            }
-                        })
+                    AppIconCache.loadAsync(
+                        activity, launcher.packageName, launcher.activityName, iconSize
+                    ) { bitmap ->
+                        // the view may have been recycled for another app meanwhile
+                        if (bitmap != null && binding.launcherIcon.tag == identifier) {
+                            binding.launcherIcon.setImageBitmap(bitmap)
+                        }
+                    }
                 }
 
                 setOnClickListener { itemClick(launcher) }
@@ -175,8 +175,6 @@ private class AppLauncherDiffCallback : DiffUtil.ItemCallback<AppLauncher>() {
     override fun areContentsTheSame(oldItem: AppLauncher, newItem: AppLauncher): Boolean {
         return oldItem.title == newItem.title &&
                 oldItem.order == newItem.order &&
-                oldItem.thumbnailColor == newItem.thumbnailColor &&
-                oldItem.drawable != null &&
-                newItem.drawable != null
+                oldItem.thumbnailColor == newItem.thumbnailColor
     }
 }

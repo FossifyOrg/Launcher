@@ -241,7 +241,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
             gridItems = context.homeScreenGridItemsDB.getAllItems() as ArrayList<HomeScreenGridItem>
             gridItems.toImmutableList().forEach { item ->
                 if (item.type == ITEM_TYPE_ICON) {
-                    item.drawable = context.getHomeIconDrawable(item.packageName)
+                    item.drawable = context.getHomeIconDrawable(item.packageName, item.activityName)
                 } else if (item.type == ITEM_TYPE_FOLDER) {
                     item.drawable = item.toFolder().generateDrawable()
                 } else if (item.type == ITEM_TYPE_SHORTCUT) {
@@ -393,7 +393,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                 draggedItem!!.drawable = draggedGridItem.toFolder().generateDrawable()
             } else {
                 draggedItem!!.drawable = if (draggedGridItem.type == ITEM_TYPE_ICON) {
-                    context.getHomeIconDrawable(draggedGridItem.packageName)
+                    context.getHomeIconDrawable(draggedGridItem.packageName, draggedGridItem.activityName)
                 } else {
                     context.getDrawableForPackageName(draggedGridItem.packageName)
                 }
