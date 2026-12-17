@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Fixed search and scrolling becoming slow after long use ([#431])
 - Fixed widgets losing configuration after changing grid size ([#197])
+- Fixed duplicated widget rendering on the home screen ([#320])
 
 ## [1.10.0] - 2026-02-14
 ### Added
@@ -139,6 +140,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#277]: https://github.com/FossifyOrg/Launcher/issues/277
 [#278]: https://github.com/FossifyOrg/Launcher/issues/278
 [#282]: https://github.com/FossifyOrg/Launcher/issues/282
+[#320]: https://github.com/FossifyOrg/Launcher/issues/320
 [#331]: https://github.com/FossifyOrg/Launcher/issues/331
 [#431]: https://github.com/FossifyOrg/Launcher/issues/431
 
