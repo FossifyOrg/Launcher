@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed duplicated widget rendering on the home screen ([#320])
 - Fixed widgets disappearing or staying stuck in the loading state ([#146])
 - Fixed unreadable dark-on-dark text in the icon/folder rename dialog when using light mode ([#198])
+- Fixed apps being added to a folder on another home screen page ([#103])
+- Fixed home screen layout not updating after rotation on tablets
+- Fixed oversized home screen icons on large screens
 
 ## [1.10.0] - 2026-02-14
 ### Added
@@ -132,6 +135,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#65]: https://github.com/FossifyOrg/Launcher/issues/65
 [#74]: https://github.com/FossifyOrg/Launcher/issues/74
 [#100]: https://github.com/FossifyOrg/Launcher/issues/100
+[#103]: https://github.com/FossifyOrg/Launcher/issues/103
 [#106]: https://github.com/FossifyOrg/Launcher/issues/106
 [#115]: https://github.com/FossifyOrg/Launcher/issues/115
 [#146]: https://github.com/FossifyOrg/Launcher/issues/146
