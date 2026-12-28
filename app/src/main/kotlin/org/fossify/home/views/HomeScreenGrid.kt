@@ -134,6 +134,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
 
     private var gridItems = ArrayList<HomeScreenGridItem>()
     private var gridCenters = ArrayList<Point>()
+    private val renderedIcons = HashMap<Long, RenderedIcon>()
     private var draggedItemCurrentCoords = Pair(-1, -1)
     private var widgetViews = ArrayList<MyAppWidgetHostView>()
 
@@ -279,6 +280,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
     }
 
     fun updateColors() {
+        renderedIcons.clear()
         folderTitleTextPaint.color = context.getProperTextColor()
         contrastTextPaint.color = context.getProperTextColor()
         contrastTextPaint.setShadowLayer(
@@ -1864,12 +1866,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
     private fun Canvas.drawItemInCell(item: HomeScreenGridItem, cell: Rect) {
         if (item.id != draggedItem?.id) {
             val drawableX = cell.left + iconMargin
-
-            val drawable = if (item.type == ITEM_TYPE_FOLDER) {
-                item.toFolder().generateDrawable()
-            } else {
-                item.drawable?.constantState?.newDrawable()?.mutate()
-            }
+            val drawable = item.getRenderedIcon()
 
             if (item.docked) {
                 val drawableY = dockCellY + cellHeight - iconMargin - iconSize + sideMargins.top
@@ -1919,6 +1916,48 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
             drawable?.draw(this)
         }
     }
+
+    /**
+     * Rendering app icons and folder previews is expensive, so do it only when their content
+     * or size changes, not at every frame.
+     */
+    private fun HomeScreenGridItem.getRenderedIcon(): Drawable? {
+        val itemId = id
+        val sources = if (type == ITEM_TYPE_FOLDER) {
+            toFolder().getItems().map { it.drawable to it.left }
+        } else {
+            listOf(drawable to 0)
+        }
+
+        val cached = itemId?.let { renderedIcons[it] }
+        if (cached != null && cached.size == iconSize && cached.sources == sources) {
+            return cached.icon
+        }
+
+        val icon = if (type == ITEM_TYPE_FOLDER) {
+            toFolder().generateDrawable()
+        } else {
+            drawable?.constantState?.newDrawable()?.mutate()?.let {
+                if (iconSize > 0) {
+                    it.toBitmap(iconSize, iconSize).toDrawable(resources)
+                } else {
+                    it
+                }
+            }
+        }
+
+        if (itemId != null && icon != null) {
+            renderedIcons[itemId] = RenderedIcon(iconSize, sources, icon)
+        }
+
+        return icon
+    }
+
+    private class RenderedIcon(
+        val size: Int,
+        val sources: List<Pair<Drawable?, Int>>,
+        val icon: Drawable,
+    )
 
     private fun Rect.withOffset(offsetX: Int, offsetY: Int, block: Rect.() -> Unit) {
         offset(offsetX, offsetY)

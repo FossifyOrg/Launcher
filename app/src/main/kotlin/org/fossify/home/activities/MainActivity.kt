@@ -1065,8 +1065,8 @@ class MainActivity : SimpleActivity(), FlingListener {
             return
         }
 
-        mIgnoreUpEvent = true
-        binding.homeScreenGrid.root.prevPage(redraw = true)
+        // if the page cannot be changed, let the Up event finish the swipe
+        mIgnoreUpEvent = binding.homeScreenGrid.root.prevPage(redraw = true)
     }
 
     override fun onFlingLeft() {
@@ -1074,8 +1074,8 @@ class MainActivity : SimpleActivity(), FlingListener {
             return
         }
 
-        mIgnoreUpEvent = true
-        binding.homeScreenGrid.root.nextPage(redraw = true)
+        // if the page cannot be changed, let the Up event finish the swipe
+        mIgnoreUpEvent = binding.homeScreenGrid.root.nextPage(redraw = true)
     }
 
     @SuppressLint("WrongConstant")

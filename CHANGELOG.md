@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Fixed slow, jerky animations when swiping between pages or opening folders ([#66])
+- Fixed pages getting stuck halfway when a swipe is reversed at the first or last page
 
 ## [1.10.0] - 2026-02-14
 ### Added
@@ -124,6 +127,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#56]: https://github.com/FossifyOrg/Launcher/issues/56
 [#63]: https://github.com/FossifyOrg/Launcher/issues/63
 [#65]: https://github.com/FossifyOrg/Launcher/issues/65
+[#66]: https://github.com/FossifyOrg/Launcher/issues/66
 [#74]: https://github.com/FossifyOrg/Launcher/issues/74
 [#100]: https://github.com/FossifyOrg/Launcher/issues/100
 [#106]: https://github.com/FossifyOrg/Launcher/issues/106
